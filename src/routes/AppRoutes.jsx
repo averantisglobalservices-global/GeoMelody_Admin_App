@@ -1,0 +1,82 @@
+import { Routes, Route } from "react-router-dom";
+import { lazy, Suspense } from "react";
+import { Spin } from "antd";
+
+import { PrivateRoute, PublicRoute, RoleRoute } from "./ProtectedRoutes";
+
+// Lazy-loaded pages
+const Login        = lazy(() => import("../pages/Login"));
+const App          = lazy(() => import("../App"));      
+const Dashboard    = lazy(() => import("../pages/dashboard/Dashboard"));
+const Users        = lazy(() => import("../pages/user/UserList"));
+const Genres        = lazy(() => import("../pages/genres/GenreList"));
+const Unauthorized = lazy(() => import("../pages/Unauthorized"));
+const NotFound     = lazy(() => import("../pages/NotFound"));
+
+// function Loader() {
+//   return (
+//     <div style={{ height: "100vh", display: "flex", alignItems: "center", justifyContent: "center" }}>
+//       <Spin size="large" />
+//     </div>
+//   );
+// }
+
+export default function AppRoutes() {
+  return (
+    <Suspense>
+      <Routes>
+
+        {/* ── Public routes (redirect to / if already logged in) ── */}
+        <Route
+          path="/login"
+          element={
+            <PublicRoute>
+              <Login />
+            </PublicRoute>
+          }
+        />
+
+        {/* ── Protected routes (redirect to /login if not logged in) ── */}
+        <Route
+          path="/"
+          element={
+            <PrivateRoute>
+              <App />
+            </PrivateRoute>
+          }
+        >
+          <Route index element={<Dashboard />} />
+       
+
+          {/* Role-protected: only "admin" or "superadmin" can access /users */}
+          <Route
+            path="all-users"
+            element={
+              <RoleRoute allowedRoles={["admin", "superadmin"]}>
+                <Users />
+              </RoleRoute>
+            }
+          />
+
+            <Route
+            path="genre-list"
+            element={
+              <RoleRoute allowedRoles={["admin", "superadmin"]}>
+                <Genres />
+              </RoleRoute>
+            }
+          />
+          
+        </Route>
+
+          
+         
+
+    
+        <Route path="/unauthorized" element={<Unauthorized />} />
+        <Route path="*"  element={<NotFound />} />
+
+      </Routes>
+    </Suspense>
+  );
+}
