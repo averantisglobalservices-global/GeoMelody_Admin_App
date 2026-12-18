@@ -1,7 +1,6 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import { ConfigProvider, theme } from "antd";
-import App from "./App";
+import { ConfigProvider, theme, App as AntApp } from "antd";
 import "antd/dist/reset.css";
 import "./index.css";
 import { BrowserRouter } from "react-router-dom";
@@ -22,7 +21,11 @@ ReactDOM.createRoot(document.getElementById("root")).render(
           },
         }}
       >
-        <AppRoutes />
+        <AntApp>
+   <AppRoutes />
+
+        </AntApp>
+     
       </ConfigProvider>
       </AuthProvider>
     </BrowserRouter>

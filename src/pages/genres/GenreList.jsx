@@ -1,17 +1,17 @@
 
-import { Button, Card, Table, Tag, Typography, Empty, Alert } from "antd";
+import { Button, Card, Table, Tag, Typography, Empty, Alert, App} from "antd";
 import { useEffect } from "react";
 import { musicGenresGetiApi } from "../../api/authService";
 import TableSkeleton from "../../component/loader/TableSkeleton";
 import { useApi } from "../../hooks/useApi";
 import { useNavigate } from "react-router-dom";
-import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
+import { DeleteOutlined, EditOutlined, ExclamationCircleFilled } from "@ant-design/icons";
 
 const { Text } = Typography;
 
 export default function GenreList() {
 const navigate = useNavigate();
-
+ const { message, modal } = App.useApp()
 
 
   const {
@@ -54,22 +54,48 @@ const navigate = useNavigate();
     {
       title: "Actions",
       key: "actions",
-      render: () => {
+      render: (item) => {
         return (
             <>
             <Button color="primary" variant="outlined" style={{marginRight:'5px'}}><EditOutlined /></Button>
-            <Button color="danger" variant="outlined"><DeleteOutlined /></Button>
+            <Button color="danger" variant="outlined" onClick={()=>showDeleteConfirm(item)}><DeleteOutlined /></Button>
             </>
         )
       },
     },
   ];
 
+  const showDeleteConfirm = (item) => {
+
+    console.log('-', item)
+
+
+
+    modal.confirm({
+      title: "Are you sure you want to delete this?",
+      icon: <ExclamationCircleFilled />,
+      content: "This action cannot be undone.",
+      okText: "Yes, delete",
+      okType: "danger",
+      cancelText: "Cancel",
+      // Returning a promise shows a loading spinner on the OK button
+      onOk: async () => {
+        try {
+          // await fetch(`/api/notes/${id}`, { method: "DELETE" });
+          message.success("Deleted successfully");
+        
+        } catch (err) {
+          message.error("Failed to delete");
+        }
+      },
+    });
+  };
+
   return (
     <Card
       title={<Text strong style={{ fontSize: 16 }}>Genre List</Text>}
        extra={
-            <Button type="primary" onClick={() => navigate("/genres/add")}>
+            <Button type="primary" onClick={() => navigate("/genre/add")}>
             + Add Genre
             </Button>
         }

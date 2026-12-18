@@ -54,13 +54,12 @@ const menuItems = [
     ],
   },
   {
-    key: "master", icon: <UserOutlined />, label: "Master",
+    key: "master", icon: <ShoppingOutlined />, label: "Master",
     children: [
-      { key: "genre-list",   label: "All genre" },
-      { key: "roles",       label: "Roles & Permissions" },
+      { key: "genre-list",   label: "All Genres" },
+      { key: "language-list", label: "All Languages" },
     ],
   },
-  { key: "orders",    icon: <ShoppingOutlined />,  label: "Orders" },
   { key: "analytics", icon: <BarChartOutlined />,  label: "Analytics" },
   { key: "settings",  icon: <SettingOutlined />,   label: "Settings" },
 ];
