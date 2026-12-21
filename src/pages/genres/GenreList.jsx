@@ -1,7 +1,7 @@
 
-import { Button, Card, Table, Tag, Typography, Empty, Alert, App} from "antd";
+import { Button, Card, Table, Tag, Typography, Empty, Alert, App, Image} from "antd";
 import { useEffect } from "react";
-import { musicGenresGetiApi } from "../../api/authService";
+import { musicGenresDeleteApi, musicGenresGetApi } from "../../api/authService";
 import TableSkeleton from "../../component/loader/TableSkeleton";
 import { useApi } from "../../hooks/useApi";
 import { useNavigate } from "react-router-dom";
@@ -19,16 +19,13 @@ const navigate = useNavigate();
     loading,
     error,
     execute,
-  } = useApi(musicGenresGetiApi);
+  } = useApi(musicGenresGetApi);
 
   useEffect(() => {
     execute();
   }, [execute]);
 
   const list = data?.data || [];
-
-  console.log('======', list)
-
   const columns = [
     {
       title: "Name",
@@ -40,6 +37,7 @@ const navigate = useNavigate();
       title: "Image",
       dataIndex: "image",
       key: "image",
+      render:(v) => <Image src={v}  width={150} />
     },
     {
       title: "Status",
@@ -57,7 +55,7 @@ const navigate = useNavigate();
       render: (item) => {
         return (
             <>
-            <Button color="primary" variant="outlined" style={{marginRight:'5px'}}><EditOutlined /></Button>
+            {/* <Button color="primary" variant="outlined" style={{marginRight:'5px'}}><EditOutlined /></Button> */}
             <Button color="danger" variant="outlined" onClick={()=>showDeleteConfirm(item)}><DeleteOutlined /></Button>
             </>
         )
@@ -67,10 +65,6 @@ const navigate = useNavigate();
 
   const showDeleteConfirm = (item) => {
 
-    console.log('-', item)
-
-
-
     modal.confirm({
       title: "Are you sure you want to delete this?",
       icon: <ExclamationCircleFilled />,
@@ -78,11 +72,13 @@ const navigate = useNavigate();
       okText: "Yes, delete",
       okType: "danger",
       cancelText: "Cancel",
-      // Returning a promise shows a loading spinner on the OK button
+      
       onOk: async () => {
         try {
-          // await fetch(`/api/notes/${id}`, { method: "DELETE" });
-          message.success("Deleted successfully");
+
+          let response = await musicGenresDeleteApi(item.id)
+          message.success(response?.data?.message)
+          execute();
         
         } catch (err) {
           message.error("Failed to delete");
@@ -95,7 +91,7 @@ const navigate = useNavigate();
     <Card
       title={<Text strong style={{ fontSize: 16 }}>Genre List</Text>}
        extra={
-            <Button type="primary" onClick={() => navigate("/genre/add")}>
+            <Button type="primary" className="custom-bttn" onClick={() => navigate("/genre/add")}>
             + Add Genre
             </Button>
         }

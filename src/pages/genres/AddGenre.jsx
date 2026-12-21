@@ -1,5 +1,8 @@
 import { Button, Card, Form, Input, Space, Typography, Upload, message } from "antd";
 import { PlusOutlined } from "@ant-design/icons";
+import { musicGenresAddApi } from "../../api/authService";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 const { Text } = Typography;
 const normFile = (e) => (Array.isArray(e) ? e : e?.fileList);
 
@@ -20,25 +23,44 @@ const beforeUpload = (file) => {
 export default function AddGenre(){
 
  const [form] = Form.useForm();
+ const [loading, setLoading] = useState(false);
+ let navigate = useNavigate()
 
 
- const onFinish = (values) => {
-     const file = values.image?.[0]?.originFileObj; // the actual File object
+ const onFinish = async (values) => {
+     const file = values.image?.[0]?.originFileObj;
 
     const formData = new FormData();
-    formData.append("note", values.note);
+    formData.append("name", values.name);
     if (file) formData.append("image", file);
+ setLoading(true);
+  
 
-    console.log(values.note, file);
+    try{
+
+       const response = await musicGenresAddApi(formData);
+
+       if(response?.data?.success){
+         message.success(response?.data?.message);
+         navigate("/genre-list")
+       } else {
+           message.error(response?.data?.message)
+       }
+
+    }catch (error) {
+    const errmessage =
+      error.response?.data?.message ||
+      "Something went wrong. Please try again.";
+
+      message.error(errmessage)
+
+  } finally {
+    setLoading(false);
+  }
+;
   };
 
-  const onReset = () => {
-    form.resetFields();
-  };
-
-  const onFill = () => {
-    form.setFieldsValue({ note: 'Hello world!', gender: 'male' });
-  };
+ 
 
 
 
@@ -57,7 +79,7 @@ export default function AddGenre(){
       onFinish={onFinish}
       style={{ maxWidth: 600 }}
     >
-      <Form.Item name="note" label="Title" rules={[{ required: true }]}>
+      <Form.Item name="name" label="Name" rules={[{ required: true }]}>
         <Input />
       </Form.Item>
     <Form.Item
@@ -82,9 +104,18 @@ export default function AddGenre(){
      
       <Form.Item>
         <Space>
-          <Button type="primary" htmlType="submit">
-            Submit
-          </Button>
+           <Button
+                type="primary"
+                htmlType="submit"
+                size="large"
+                loading={loading}
+                block
+                className="custom-bttn"
+               
+              >
+               Submit
+              </Button>
+        
         
         </Space>
       </Form.Item>

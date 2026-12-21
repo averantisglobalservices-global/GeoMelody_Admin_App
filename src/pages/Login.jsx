@@ -29,9 +29,6 @@ const onFinish = async (values) => {
   try {
     const response = await loginApi(values);
 
-    console.log("Login Response:", response.data);
-
-    // Example: Save authentication token
     const token = response.data?.accessToken;
 
     if (token) {
@@ -171,7 +168,7 @@ const onFinish = async (values) => {
           {/* Demo hint */}
           <div style={styles.hint}>
             <Text style={{ fontSize: 12, color: "#8c8c8c" }}>
-              🔑 Demo: <strong>superadmin@geomelody.local</strong> / <strong>DLBgZ4SpH59uJrR</strong>
+              🔑 Demo: <strong>superadmin@geomelody.com</strong> / <strong>DLBgZ4SpH59uJrR</strong>
             </Text>
           </div>
         </div>
