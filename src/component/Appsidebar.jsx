@@ -60,6 +60,13 @@ const menuItems = [
       { key: "language-list", label: "All Languages" },
     ],
   },
+   {
+    key: "subscription", icon: <ShoppingOutlined />, label: "Subscription",
+    children: [
+      { key: "subscription-plan",   label: "Subscription Plan" },
+      { key: "free-trial", label: "Free trial control" },
+    ],
+  },
   { key: "analytics", icon: <BarChartOutlined />,  label: "Analytics" },
   { key: "settings",  icon: <SettingOutlined />,   label: "Settings" },
 ];

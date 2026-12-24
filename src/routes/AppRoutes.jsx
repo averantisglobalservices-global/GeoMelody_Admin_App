@@ -13,6 +13,9 @@ const Genres        = lazy(() => import("../pages/genres/GenreList"));
 const AddGenre        = lazy(() => import("../pages/genres/AddGenre"));
 const LanguageList     = lazy(() => import("../pages/language/LanguageList"));
 const AddLanguage     = lazy(() => import("../pages/language/AddLanguage"));
+const FreeTrialControl     = lazy(() => import("../pages/subscription/FreeTrialControl"));
+
+
 const Unauthorized = lazy(() => import("../pages/Unauthorized"));
 const NotFound     = lazy(() => import("../pages/NotFound"));
 
@@ -90,6 +93,14 @@ export default function AppRoutes() {
             element={
               <RoleRoute allowedRoles={["admin", "superadmin"]}>
                 <AddLanguage />
+              </RoleRoute>
+            }
+          />
+           <Route
+            path="free-trial"
+            element={
+              <RoleRoute allowedRoles={["admin", "superadmin"]}>
+                <FreeTrialControl />
               </RoleRoute>
             }
           />
