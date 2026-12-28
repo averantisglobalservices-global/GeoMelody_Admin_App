@@ -58,7 +58,6 @@ export default function AddLanguage(){
   } finally {
     setLoading(false);
   }
-;
   };
 
  

@@ -37,3 +37,50 @@ body {
 .custom-bttn:hover{
   background: linear-gradient(135deg, #04befe, #6253e1) !important;
 }
+.country-dropdown {
+    position: absolute;
+    background: #fff;
+    padding: 10px;
+    z-index: 99;
+    width: 100%;
+    box-shadow: 0 0 7px 2px rgba(0,0,0,0.125);
+    border-radius: 7px;
+}
+.country-list{
+  /* height: 300px; */
+  overflow: auto;
+  margin-top: 10px;
+  padding: 0;
+  list-style: none;
+
+}
+.country-list li button {
+    display: block;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    padding: 5px 5px;
+    width: 100%;
+    text-align: left;
+    display: flex;
+    gap: 8px;
+}
+.country-list li button img, .country-dropdown-button img {
+    width: 30px;
+    border-radius: 5px;
+}
+.country-list li button:hover{
+  background: #f1f1f1;
+}
+.country-dropdown-button {
+    border: 1px solid #d9d9d9;
+    background: transparent;
+    padding: 5px 10px;
+    width: 100%;
+    text-align: left;
+    border-radius: 7px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}

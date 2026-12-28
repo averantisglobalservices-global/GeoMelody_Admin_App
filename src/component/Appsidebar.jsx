@@ -63,7 +63,8 @@ const menuItems = [
    {
     key: "subscription", icon: <ShoppingOutlined />, label: "Subscription",
     children: [
-      { key: "subscription-plan",   label: "Subscription Plan" },
+      { key: "user-subscription-plan",   label: "User Plan" },
+      { key: "artist-subscription-plan",   label: "Artist Plan" },
       { key: "free-trial", label: "Free trial control" },
     ],
   },
