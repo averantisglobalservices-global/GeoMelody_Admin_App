@@ -119,19 +119,7 @@ const RecomendedonChange = (checked) => {
            onKeyDown={handleKeyDown}
         />
       </Form.Item>
-      <Form.Item name="device" label="Allow Maximum Device" rules={[{ required: true }]}>
-            <Select
-            
-            placeholder="Select a device"
-            options={[
-            { value: '1', label: '1 Device' },
-            { value: '2', label: '2 Device' },
-            { value: '3', label: '3 Device' },
-            { value: '4', label: '4 Device' },
-            { value: '5', label: '5 Device' },
-            ]}
-        />
-      </Form.Item>
+      
 
        <Form.Item  label="Features">
 
