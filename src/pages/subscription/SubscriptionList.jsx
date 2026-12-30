@@ -1,6 +1,6 @@
 import { Button, Card, Table, Tag, Typography, Empty, Alert, App, Image, Tabs } from "antd";
 import { useEffect } from "react";
-import { musicLanguageDeleteApi, musicLanguageGetApi } from "../../api/authService";
+import { musicLanguageDeleteApi, SubscriptionUserGetApi } from "../../api/authService";
 import TableSkeleton from "../../component/loader/TableSkeleton";
 import { useApi } from "../../hooks/useApi";
 import { useNavigate } from "react-router-dom";
@@ -28,31 +28,67 @@ const navigate = useNavigate();
     loading,
     error,
     execute,
-  } = useApi(musicLanguageGetApi);
+  } = useApi(SubscriptionUserGetApi);
 
   useEffect(() => {
     execute();
   }, [execute]);
 
   const list = data?.data || [];
+
+  
   const columns = [
     {
-      title: "Name",
+      title: "Plan Type",
+      dataIndex: "name",
+      key: "name",
+      render: (v) => <Text strong>{v}</Text>,
+    },
+   {
+      title: "Plan Name",
       dataIndex: "name",
       key: "name",
       render: (v) => <Text strong>{v}</Text>,
     },
     {
-      title: "Image",
-      dataIndex: "image",
-      key: "image",
-      render:(v) => <Image src={v}  width={150} />
-    },
-    {
-      title: "Short Name",
+      title: "Plan Price (Monthly)",
       dataIndex: "code",
       key: "code",
       render: (v) => <Text strong>{v}</Text>,
+    },
+    {
+      title: "Plan Price (Quarterly)",
+      dataIndex: "code",
+      key: "code",
+      render: (v) => <Text strong>{v}</Text>,
+    },
+    {
+      title: "Plan Price (Half yearly)",
+      dataIndex: "code",
+      key: "code",
+      render: (v) => <Text strong>{v}</Text>,
+    },
+    {
+      title: "Plan Price (Yearly)",
+      dataIndex: "code",
+      key: "code",
+      render: (v) => <Text strong>{v}</Text>,
+    },
+    {
+      title: "Features",
+      dataIndex: "code",
+      key: "code",
+      render: (v) => <Text strong>{v}</Text>,
+    },
+    {
+      title: "Recomended",
+      dataIndex: "status",
+      key: "status",
+      render: (v) => {
+            return v == 1
+                ? <Tag color="green">Active</Tag>
+                : <Tag color="red">Inactive</Tag>;
+            },
     },
     {
       title: "Status",
@@ -170,7 +206,7 @@ const navigate = useNavigate();
  <Card
       title={<Text strong style={{ fontSize: 16 }}>User Subscription List</Text>}
        extra={
-            <Button type="primary" className="custom-bttn" onClick={() => navigate("/subscription/add-user-plan")}>
+            <Button type="primary" className="custom-bttn" onClick={() => navigate("/subscription/user-plan/add")}>
             + Add User Plan
             </Button>
         }
@@ -183,12 +219,6 @@ const navigate = useNavigate();
 />
 
 
-
-
-
-
-
-     
     </Card>
     )
 }

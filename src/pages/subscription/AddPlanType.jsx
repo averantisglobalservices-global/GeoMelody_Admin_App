@@ -1,8 +1,8 @@
-import { Button, Card, Form, Input, Select, Space, Typography, Upload, message } from "antd";
+import { App, Button, Card, Form, Input, Select, Space, Typography, Upload, message } from "antd";
 import { PlusOutlined } from "@ant-design/icons";
-import { musicLanguageAddApi } from "../../api/authService";
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import {  SubscriptionPlanTypeAddApi, SubscriptionPlanTypeDetailsApi, SubscriptionPlanTypeUpdateApi } from "../../api/authService";
+import { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 const { Text } = Typography;
 
 
@@ -11,20 +11,67 @@ export default function AddPlanType(){
  const [form] = Form.useForm();
  const [loading, setLoading] = useState(false);
  let navigate = useNavigate()
+  const { id } = useParams();
+ const { message } = App.useApp();
+ const isEdit = !!id;
 
+
+ useEffect(() => {
+    if (!isEdit) return;
+ 
+  getDetails()
+
+  }, [id]);
+
+  async function getDetails(){
+     try{
+
+       const response = await SubscriptionPlanTypeDetailsApi(id);
+
+       if(response?.data?.success){
+        form.setFieldsValue({
+        name: response?.data?.data?.planType,
+        device: response?.data?.data?.deviceLimit,
+      });
+
+     
+       } else {
+          form.resetFields();
+       }
+
+    }catch (error) {
+    const errmessage =
+      error.response?.data?.message ||
+      "Something went wrong. Please try again.";
+
+      message.error(errmessage)
+
+  } finally {
+    setLoading(false);
+  }
+  }
 
  const onFinish = async (values) => {
 
  setLoading(true);
+
+ const body = {
+    planType: values.name,
+    deviceLimit: values.device,
+  };
+
+
   
 
     try{
 
-       const response = await musicLanguageAddApi(formData);
+      const response = isEdit
+      ? await SubscriptionPlanTypeUpdateApi({ id, payload: body })
+      : await SubscriptionPlanTypeAddApi(body);
 
        if(response?.data?.success){
          message.success(response?.data?.message);
-         navigate("/language-list")
+         navigate("/subscription/plan-type")
        } else {
            message.error(response?.data?.message)
        }
@@ -47,7 +94,7 @@ export default function AddPlanType(){
 
     return (
          <Card
-      title={<Text strong style={{ fontSize: 16 }}>Add plan type</Text>}
+      title={<Text strong style={{ fontSize: 16 }}>{isEdit ? 'Edit plan type' : 'Add plan type'}</Text>}
     
       bordered={false}
       style={{ borderRadius: 12 }}
@@ -69,11 +116,11 @@ export default function AddPlanType(){
             
             placeholder="Select a device"
             options={[
-            { value: '1', label: '1 Device' },
-            { value: '2', label: '2 Device' },
-            { value: '3', label: '3 Device' },
-            { value: '4', label: '4 Device' },
-            { value: '5', label: '5 Device' },
+            { value:1, label: '1 Device' },
+            { value: 2, label: '2 Device' },
+            { value: 3, label: '3 Device' },
+            { value: 4, label: '4 Device' },
+            { value: 5, label: '5 Device' },
             ]}
         />
       </Form.Item>

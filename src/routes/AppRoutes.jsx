@@ -111,7 +111,7 @@ export default function AppRoutes() {
 
 
                <Route
-            path="plan-type"
+            path="subscription/plan-type"
             element={
               <RoleRoute allowedRoles={["admin", "superadmin"]}>
                 <PlanTypeList />
@@ -120,7 +120,15 @@ export default function AppRoutes() {
           />
 
             <Route
-            path="/subscription/add-plan-type"
+            path="subscription/plan-type/add"
+            element={
+              <RoleRoute allowedRoles={["admin", "superadmin"]}>
+                <AddPlanType />
+              </RoleRoute>
+            }
+          />
+          <Route
+            path="subscription/plan-type/edit/:id"
             element={
               <RoleRoute allowedRoles={["admin", "superadmin"]}>
                 <AddPlanType />
@@ -137,7 +145,7 @@ export default function AppRoutes() {
             }
           />
            <Route
-            path="subscription/add-user-plan"
+            path="subscription/user-plan/add"
             element={
               <RoleRoute allowedRoles={["admin", "superadmin"]}>
                 <AddPlan />
